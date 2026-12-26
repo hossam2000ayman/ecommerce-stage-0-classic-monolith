@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: shop
+
+  # Local Postgres from docker-compose.yml (dev-only credentials)
+  datasource:
+    url: jdbc:postgresql://localhost:5432/shop
+    username: shop
+    password: shop
+
+  jpa:
+    # Flyway owns the schema; Hibernate only checks that entities match it.
+    hibernate:
+      ddl-auto: validate
+    # No lazy loading from controllers: keeps transactions inside the service layer.
+    open-in-view: false
+
+  flyway:
+    locations: classpath:db/migration
