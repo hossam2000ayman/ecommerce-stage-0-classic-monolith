@@ -63,6 +63,17 @@ class PlaceOrderTests extends IntegrationTest {
 	}
 
 	@Test
+	void repeatingAProductDoesNotGetAroundTheQuantityLimit() {
+		long product = productWithStock("10.00", 500);
+
+		assertThat(post("tok_ok", item(product, 100) + "," + item(product, 1))).hasStatus(HttpStatus.BAD_REQUEST);
+		assertThat(stockOf(product)).isEqualTo(500);
+
+		assertThat(post("tok_ok", item(product, 60) + "," + item(product, 40))).hasStatus(HttpStatus.CREATED);
+		assertThat(stockOf(product)).isEqualTo(400);
+	}
+
+	@Test
 	void unknownProductIsNotFound() {
 		assertThat(post("tok_ok", item(999_999, 1))).hasStatus(HttpStatus.NOT_FOUND);
 	}

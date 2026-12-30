@@ -22,6 +22,7 @@ comparison. I reviewed `placeOrder` and kept it as it is, with two known limits 
 | What was wrong | How it was found | Fix |
 |---|---|---|
 | The first edit for the jobs experiment changed nothing, because the search pattern missed the tab indentation | Comparing the copy with the real code before running it | Corrected the edit, checked the difference again, then ran the test |
+| The limit of 100 per product was checked per line, so listing the product twice got around it | Automated security review of the commit | The combined quantity is checked too, with a new test |
 
-**How it was checked:** all 24 tests passed on the real code. Each experiment then failed the tests that cover the
+**How it was checked:** all 24 tests passed on the real code (25 after the quantity fix). Each experiment then failed the tests that cover the
 protection it removed.
